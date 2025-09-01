@@ -12,8 +12,8 @@
     </style>
   </head>
   <body>
-    <h1 id="title">Demo Assistente</h1>
-    <div class="hint">Apri questa pagina con i parametri in query string (slug, title, logo, badges, accent, ecc.).</div>
+    <h1 id="title">Demo Assistente </h1>
+
 
     <script
       id="mr-widget"
@@ -61,8 +61,8 @@
         if (attr) w.setAttribute(attr, v);
       }
       // Aggiorna il titolo visibile
-      const title = params.get('title');
-      if (title) document.getElementById('title').textContent = title;
+      const clientTitle = params.get('title');
+      if (clientTitle) document.getElementById('title').textContent = "Demo Assistente per " + clientTitle;
     </script>
   </body>
 </html>
