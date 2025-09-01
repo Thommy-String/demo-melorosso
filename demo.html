@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="https://cdn.melorosso.it/chatbot-frontend.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Assistente</title>
+    <style>
+      body {display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0;font-family:Arial, sans-serif;background:#f0f2f5}
+      h1 {margin:0 0 16px 0;text-align:center}
+      .hint {opacity:.7;font-size:14px;margin-bottom:24px;text-align:center;max-width:700px}
+    </style>
+  </head>
+  <body>
+    <h1 id="title">Demo Assistente</h1>
+    <div class="hint">Apri questa pagina con i parametri in query string (slug, title, logo, badges, accent, ecc.).</div>
+
+    <script
+      id="mr-widget"
+      defer
+      src="https://cdn.melorosso.it/widget.iife.js"
+      data-api="https://ai-backend-melorosso.onrender.com"
+      data-slug="demo"
+      data-title="Assistente Demo"
+      data-logo=""
+      data-badges="Ciao!|Come posso aiutarti?|Scrivimi qui!"
+      data-accent="#004080"
+      data-accent-dark="#002244"
+      data-bg="#f9f9f9"
+      data-chat-bg="#ffffff"
+      data-user-bubble-bg="#004080"
+      data-user-bubble-text="#ffffff"
+      data-assistant-bubble-bg="#ffffff"
+      data-assistant-bubble-text="#333333"
+      data-start-text="Ciao 👋 Dimmi pure come posso aiutarti."
+      data-floating="true"
+    ></script>
+
+    <script>
+      // Legge parametri URL e li applica agli attributi data-*
+      const params = new URLSearchParams(location.search);
+      const w = document.getElementById('mr-widget');
+      const map = {
+        slug: 'data-slug',
+        title: 'data-title',
+        logo: 'data-logo',
+        badges: 'data-badges',
+        accent: 'data-accent',
+        accentDark: 'data-accent-dark',
+        bg: 'data-bg',
+        chatBg: 'data-chat-bg',
+        userBubbleBg: 'data-user-bubble-bg',
+        userBubbleText: 'data-user-bubble-text',
+        assistantBubbleBg: 'data-assistant-bubble-bg',
+        assistantBubbleText: 'data-assistant-bubble-text',
+        startText: 'data-start-text',
+        floating: 'data-floating'
+      };
+      for (const [k, v] of params.entries()) {
+        const attr = map[k];
+        if (attr) w.setAttribute(attr, v);
+      }
+      // Aggiorna il titolo visibile
+      const title = params.get('title');
+      if (title) document.getElementById('title').textContent = title;
+    </script>
+  </body>
+</html>
